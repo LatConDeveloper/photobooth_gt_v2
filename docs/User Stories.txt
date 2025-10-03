@@ -1,0 +1,116 @@
+Epic 1: Attract & Engagement
+
+Goal: Draw users in and start their photo session easily.
+	•	As a Guest, I want to see an attract screen with engaging video or text, so that I am encouraged to use the booth.
+	•	As a Guest, I want to tap anywhere on the screen to begin, so that the interaction is simple and intuitive.
+	•	As an Admin, I want to upload a custom attract video or static image and change the text, so that the booth reflects my brand/event.
+	•	As an Admin, I want to override the default timer for each screen, so that if no one interacts, it returns to the attract screen automatically.
+	•	As an Admin, I want a hidden gesture (e.g., 5 taps in a corner) followed by a PIN to open configuration, so that only authorized staff can change settings.
+	•	As a Guest, I want a live view or animation that points to the camera before the session starts, so that I know where to look and avoid missing the first photo.
+
+⸻
+
+Epic 2: Layout Selection
+
+Goal: Guests choose how their photos will be arranged.
+	•	As a Guest, I want to select from different photo layouts (e.g., 3-photo strip, 4-photo strip, collage, 4x6), so that I can personalize my photo session.
+	•	As an Admin, I want to enable/disable specific layouts, so that I control which formats are offered.
+	•	As an Admin, I want to configure the default selected layout, so that sessions flow faster.
+	•	As a Guest, I want to see prices on each layout option before starting, so that I know the cost and number of shots.
+
+⸻
+
+Epic 3: Photo Capture
+
+Goal: Take and preview photos.
+	•	As a Guest, I want to capture photos using the booth camera, so that I can be part of the experience.
+	•	As a Guest, I want a large, high-contrast countdown before each photo, so that I can pose properly.
+	•	As a Guest, I want to retake a photo if I don’t like it, so that I am satisfied with the result.
+	•	As an Admin, I want to configure countdown duration and retake limits, so that the session experience is consistent.
+	•	As an Admin, I want to choose between front camera, rear camera, or external DSLR, so that the booth adapts to different setups.
+	•	As an Admin, I want to limit retakes to “N” and allow retake of the last shot only, so that sessions keep moving.
+
+⸻
+
+Epic 4: Template & Branding
+
+Goal: Apply overlays, borders, and themes.
+	•	As a Guest, I want to choose from event templates (e.g., holiday borders, wedding theme), so that my photo has a fun design.
+	•	As an Admin, I want to upload PNG templates or create designs, so that I can brand the booth for each event.
+	•	As an Admin, I want to assign templates to specific layouts, so that designs fit correctly.
+	•	As a Guest, I want to apply templates and basic filters (B/W, Sepia, Glam), so that my photos match the event style.
+	•	As an Admin, I want to define a default template, so that guests don’t always need to choose manually.
+
+⸻
+
+Epic 5: Product Selection
+
+Goal: Decide how photos are delivered.
+	•	As a Guest, I want to choose between digital delivery or print, so that I receive the photos in my preferred way.
+	•	As a Guest, I want digital options (email, SMS, AirDrop, QR code), so that I can share photos quickly.
+	•	As a Guest, I want print options (if a printer is connected), so that I can take home a physical copy.
+	•	As an Admin, I want to configure available products (digital/print), so that I control costs and offerings.
+	•	As an Admin, I want to configure delivery channels (e.g., email only, or SMS + QR), so that they fit event needs.
+	•	As a Guest, I want upsell options (e.g., 4x6 made from strip), so that I can purchase more.
+	•	As a Guest, I want to set print quantities per layout, so that I can buy multiple copies.
+	•	As a Guest, if I buy a print, I want the digital version included automatically, so that I don’t pay twice.
+	•	As a Guest, if the printer is unavailable, I want a clean digital-only flow, so that the experience is still smooth.
+	•	As a Guest, I want to record a short video testimonial or boomerang, so that I can create motion content.
+
+⸻
+
+Epic 6: Payment & Checkout
+
+Goal: Guests pay easily for their chosen product.
+	•	As a Guest, I want to pay via NFC, EMV (chip card), or QR code, so that payment is quick and flexible.
+	•	As a Guest, I want to see the price clearly before paying, so that I know the cost upfront.
+	•	As a Guest, I want confirmation of successful payment, so that I know my purchase went through.
+	•	As an Admin, I want to configure pricing per product, so that I monetize appropriately.
+	•	As an Admin, I want to connect my preferred payment provider (Square, Stripe, etc.), so that transactions are secure.
+	•	As an Admin, I want to choose pay-before vs pay-after modes, so that I adapt the booth to different use cases.
+	•	As an Admin, I want to set a demo price (e.g., $0.01), so that I can demo payments at tradeshows.
+
+⸻
+
+Epic 7: Session Completion
+
+Goal: Provide a clear success flow.
+	•	As a Guest, I want to see a success screen with thank-you and branding, so that I know my session is finished.
+	•	As a Guest, I want the booth to return to attract mode after a short delay, so that it’s ready for the next guest.
+	•	As an Admin, I want to configure the success screen with event branding or sponsor messages, so that I maximize engagement.
+
+⸻
+
+Epic 8: Admin Configuration & Management
+
+Goal: Flexible, event-ready booth management.
+	•	As an Admin, I want a hidden PIN-protected configuration screen, so that only staff can make changes.
+	•	As an Admin, I want to configure layouts, templates, and products, so that I tailor the booth to my event.
+	•	As an Admin, I want to upload and update content (videos, templates, text), so that I refresh branding easily.
+	•	As an Admin, I want to configure screen timers, so that I control session pacing.
+	•	As an Admin, I want reporting on usage (sessions completed, products purchased, revenue), so that I can measure booth performance.
+	•	As an Admin, I want quick mode switching (Coin-op, Rental, Free Play, Digital-only), so that I adapt to business needs.
+	•	As an Admin, I want to upload attract assets directly from the iPad, so that I don’t need a laptop.
+	•	As an Admin, I want to adjust camera settings (auto/manual, aperture, ISO, shutter speed), so that I control photo quality.
+
+⸻
+
+Epic 9: System & Reliability
+
+Goal: Ensure smooth operations.
+	•	As a Guest, I want the booth to be responsive, so that my experience is smooth and fun.
+	•	As an Admin, I want offline mode with queued digital deliveries, so that the booth works without Wi-Fi.
+	•	As an Admin, I want the app to detect printer connection, so that print options are only shown when available.
+	•	As an Admin, I want error handling and retries for failed payments, so that I don’t lose revenue.
+	•	As an Admin, I want hardware status monitoring (camera, printer, reader) with automatic fallbacks, so that sessions don’t break.
+	•	As an Admin, I want delivery retry with backoff, so that digital delivery is reliable.
+
+⸻
+
+Epic 10: Advanced Modes (Optional – M1)
+
+Goal: Offer motion-based products in future increments.
+	•	As a Guest, I want a boomerang/short loop capture, so that I can buy and share fun motion content.
+	•	As a Guest, I want to record a short video testimonial (15–60s), so that I can share a personal message.
+	•	As an Admin, I want to enable/disable these modes per event, so that I align with goals.
+	•	As an Admin, I want pre-built event presets (CoinOp, Rental, Demo), so that I can set up quickly without designing from scratch.

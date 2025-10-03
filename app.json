@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "PhotoBooth Pro",
+    "slug": "photobooth-pro",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a2e"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.photobooth.pro",
+      "infoPlist": {
+        "UISupportedExternalAccessoryProtocols": [
+          "com.canon.usb"
+        ],
+        "NSCameraUsageDescription": "PhotoBooth needs access to your camera to take photos.",
+        "CFBundleDocumentTypes": []
+      }
+    },
+    "android": {
+      "package": "com.photobooth.pro"
+    },
+    "web": {},
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow PhotoBooth to access your camera to take photos."
+        }
+      ],
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "PhotoBooth needs access to your camera to take photos.",
+          "enableMicrophonePermission": false
+        }
+      ]
+    ]
+  }
+}

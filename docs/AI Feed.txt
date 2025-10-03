@@ -1,0 +1,325 @@
+
+# 📸 Photo Booth Kiosk App — AI‑Ready User Stories (ALL)
+Version: 1.0 • Audience: Engineering, Design, QA • Scope: MVP (M0) for IAAPA + M1
+
+## Legend
+- **IDs:** `E{Epic}.{Story}` (e.g., `E2.3`)
+- **Tags:** `{USER | ADMIN | MVP | M1}`
+- **Milestones:** **M0 = MVP (tradeshow)**, **M1 = next increment**
+- **Field keys used in Config:** camelCase, dot‑notation (e.g., `payment.flow`, `layout.enabledIds[]`)
+
+---
+
+## AI‑Ready Template (applies to every US)
+- **Role** • **Intent** • **Value**
+- **Preconditions**
+- **Main flow** (steps 1..N)
+- **Business rules**
+- **Config keys**
+- **Errors/edge cases**
+- **UX copy**
+- **Telemetry**
+- **Acceptance (Gherkin)**
+- **Test plan**
+- **Tags**
+
+> Note: Baseline stories keep concise fields; **NEW** stories include fuller details where helpful.
+
+---
+
+## Epic 1 — Attract & Engagement
+
+### E1.1 — Tap to Start — {USER, MVP}
+- **Role/Intent/Value:** Guest starts session by tapping anywhere for frictionless entry.
+- **Preconditions:** Attract loop visible; assets loaded.
+- **Main flow:** (1) Show Attract CTA → (2) Tap anywhere → (3) Go to Layout Selection.
+- **Business rules:** Full‑screen tap area; auto‑return to Attract after idle.
+- **Config keys:** `attract.videoUrl`, `attract.text`, `attract.timeoutS=45`
+- **Errors/edge cases:** None specific; idle returns.
+- **UX copy:** “Tap to Start”
+- **Telemetry:** `attractImpression`, `tapStart`
+- **Acceptance (Gherkin):** **Given** Attract, **When** user taps anywhere, **Then** navigate to Layout in <500 ms.
+- **Test plan:** Tap center/corners; latency <500 ms.
+- **Tags:** {USER, MVP}
+
+### E1.2 — Attract content (video/text) — {ADMIN, MVP}
+- **Intent:** Admin uploads video/image + headline text for branding.
+- **Config keys:** `attract.source={files,photos,airdrop}`, `attract.videoUrl|imageUrl`
+- **Acceptance:** Valid types MP4(H.264)/PNG/JPG; invalid shows reason.
+- **Tags:** {ADMIN, MVP}
+
+### E1.3 — Screen timers & idle return — {ADMIN, MVP}
+- **Intent:** Admin sets per‑screen idle timers.
+- **Config keys:** `screen.timeoutS.map{screenId→seconds}`
+- **Acceptance:** On idle, return to Attract; no data loss.
+- **Tags:** {ADMIN, MVP}
+
+### E1.4 — Visual accessibility of CTA — {USER, M1}
+- **Intent:** Large, high‑contrast CTA for visibility.
+- **Business rules:** Touch targets ≥44×44 pt; WCAG AA contrast.
+- **Acceptance:** Legibility at ~60 cm (≥24 pt on iPad portrait).
+- **Tags:** {USER, M1}
+
+---
+
+## Epic 2 — Layout Selection
+
+### E2.1 — Choose layout (grid) — {USER, MVP}
+- **Intent/Value:** Guest selects layout (2×6, 4×6, collage) before capture.
+- **Config keys:** `layout.enabledIds[]`, `layout.defaultId`
+- **Acceptance:** Disabled layouts hidden; selection persists to capture.
+- **Tags:** {USER, MVP}
+
+### E2.2 — Admin enable/disable layouts — {ADMIN, MVP}
+- **Config keys:** `layout.enabledIds[]`
+- **Acceptance:** UI updates without restart.
+- **Tags:** {ADMIN, MVP}
+
+### E2.3 — Default layout — {ADMIN, MVP}
+- **Config keys:** `layout.defaultId`
+- **Acceptance:** Default pre‑selected on entry.
+- **Tags:** {ADMIN, MVP}
+
+### E2.10 — Pre‑capture layout with price badges — {USER, MVP} (NEW)
+- **Preconditions:** Price map loaded.
+- **Main flow:** Tap Start → Layout grid (shows price + shots) → Select → Camera.
+- **Business rules:** Must show #shots per layout; price required.
+- **Config keys:** `layout.priceMap{layoutId→amount}`
+- **Acceptance:** Selection → camera in <500 ms; price visible for each option.
+- **Tags:** {USER, MVP}
+
+---
+
+## Epic 3 — Photo Capture
+
+### E3.1 — Live camera preview — {USER, MVP}
+- **Preconditions:** Camera permission granted.
+- **Acceptance:** Preview ≥30 FPS when feasible; fallback message if not.
+- **Tags:** {USER, MVP}
+
+### E3.2 — Countdown per shot — {USER, MVP}
+- **Config keys:** `capture.countdownS=3`
+- **Acceptance:** Honors countdown ±0.2 s; visual + optional sound.
+- **Tags:** {USER, MVP}
+
+### E3.3 — Retake photo — {USER, MVP}
+- **Intent:** Retake last shot.
+- **Config keys:** `capture.maxRetakes=1`
+- **Acceptance:** Replaces last frame only.
+- **Tags:** {USER, MVP}
+
+### E3.4 — Camera mode selection — {ADMIN, M1}
+- **Intent:** Front/rear/tethered ILC (DSLR or mirrorless).
+- **Config keys:** `camera.mode={front,rear,dsrl_tether}`
+- **Acceptance:** Unsupported mode shows guidance.
+- **Tags:** {ADMIN, M1}
+
+### E3.10 — Large countdown & pacing for multi‑shot — {USER, MVP} (NEW)
+- **Business rules:** Countdown text ≥5% screen height; honors `capture.countdownS`.
+- **Acceptance:** Meets timing tolerance; visible at 60 cm.
+- **Tags:** {USER, MVP}
+
+### E3.11 — Retake last only; limit N — {USER+ADMIN, MVP} (NEW)
+- **Business rules:** Decrement counter; cannot retake older frames.
+- **Config keys:** `capture.maxRetakes`, `retake.timeoutS`
+- **Acceptance:** Exactly last shot replaced; attempts beyond N blocked.
+- **Tags:** {USER, MVP}
+
+---
+
+## Epic 4 — Template & Branding
+
+### E4.1 — Template selection — {USER, MVP}
+- **Intent:** Pick event template (overlay/border).
+- **Config keys:** `templates.enabledIds[]`
+- **Acceptance:** Preview updates instantly.
+- **Tags:** {USER, MVP}
+
+### E4.2 — Upload templates — {ADMIN, MVP}
+- **Intent:** PNG w/ transparency; mapped per layout.
+- **Acceptance:** Invalid dimensions flagged.
+- **Tags:** {ADMIN, MVP}
+
+### E4.3 — Assign templates to layouts — {ADMIN, MVP}
+- **Config keys:** `templates.map{layoutId→templateIds[]}`
+- **Acceptance:** Only compatible templates shown.
+- **Tags:** {ADMIN, MVP}
+
+### E4.10 — Apply template + basic filters — {USER, MVP} (NEW)
+- **Business rules:** 3 templates max for MVP; filters `{bw,sepia,glam}`.
+- **Config keys:** `filters.enabled={bw,sepia,glam}`
+- **Acceptance:** Apply under 300 ms; visual confirmation.
+- **Tags:** {USER, MVP}
+
+---
+
+## Epic 5 — Product Selection & Delivery
+
+### E5.1 — Choose digital or print — {USER, MVP}
+- **Acceptance:** Options visible based on hardware status.
+- **Tags:** {USER, MVP}
+
+### E5.2 — Digital channels — {USER, MVP}
+- **Channels:** email, SMS, AirDrop, QR.
+- **Config keys:** `delivery.channels={email,sms,qr,airdrop}`
+- **Acceptance:** Validation for email/phone; QR renders instantly.
+- **Tags:** {USER, MVP}
+
+### E5.3 — Print options — {USER, MVP}
+- **Preconditions:** `printer.detected=true`
+- **Acceptance:** Correct size routes to print job.
+- **Tags:** {USER, MVP}
+
+### E5.4 — Admin product availability — {ADMIN, MVP}
+- **Config keys:** `product.bundle={print_plus_digital,digital_only}`
+- **Acceptance:** UI reflects bundle immediately.
+- **Tags:** {ADMIN, MVP}
+
+### E5.10 — Upsell alternative layouts — {USER, MVP} (NEW)
+- **Business rules:** Only compatible with shot count.
+- **Config keys:** `upsell.enabled=true`, `upsell.layouts[]`
+- **Acceptance:** At least 1 alt when enabled; add updates order summary.
+- **Tags:** {USER, MVP}
+
+### E5.11 — Per‑layout quantity selection — {USER, MVP} (NEW)
+- **Config keys:** `print.maxQtyPerLayout`
+- **Acceptance:** Totals recalc immediately.
+- **Tags:** {USER, MVP}
+
+### E5.12 — Digital auto‑included with print — {USER, MVP} (NEW)
+- **Business rules:** If any paid print → digital included; prompt for contact.
+- **Config keys:** `delivery.autoSendOnPrint=true`
+- **Acceptance:** Sends upon contact; no extra charge shown.
+- **Tags:** {USER, MVP}
+
+### E5.13 — Digital‑only path when printer absent — {USER, MVP} (NEW)
+- **Business rules:** Hide print UI if `printer.detected=false`.
+- **Acceptance:** Smooth completion with digital delivery only.
+- **Tags:** {USER, MVP}
+
+### E5.20 — Boomerang (short loop) — {USER, M1} (NEW)
+- **Config keys:** `mode.boomerang.enabled`, `boomerang.durationS`
+- **Acceptance:** Export loop; deliver via same channels.
+- **Tags:** {USER, M1}
+
+### E5.21 — Short video testimonial — {USER, M1} (NEW)
+- **Config keys:** `mode.video.enabled`, `video.durationOptions=[15,30,60]`
+- **Acceptance:** 1 re‑record allowed; deliver via SMS/email/QR.
+- **Tags:** {USER, M1}
+
+---
+
+## Epic 6 — Payment & Checkout
+
+### E6.1 — Pay with card/QR — {USER, MVP}
+- **Acceptance:** Approved → success confirmation; declined → retry/cancel.
+- **Tags:** {USER, MVP}
+
+### E6.2 — Show price before paying — {USER, MVP}
+- **Acceptance:** Total displayed clearly with tax/fees if applicable.
+- **Tags:** {USER, MVP}
+
+### E6.3 — Admin price configuration — {ADMIN, MVP}
+- **Config keys:** `priceMap{product}`, `price.presets`
+- **Acceptance:** Changes reflect immediately.
+- **Tags:** {ADMIN, MVP}
+
+### E6.10 — Pay‑before (coin‑op) — {USER+ADMIN, MVP} (NEW)
+- **Main flow:** Layout → Checkout → Payment → Capture unlock.
+- **Config keys:** `payment.flow=pre`, `payment.mode={card,qr,free_play}`
+- **Acceptance:** Success unlocks capture; failure routes to retry/cancel.
+- **Tags:** {USER, ADMIN, MVP}
+
+### E6.11 — Pay‑after (rental/demo) — {USER+ADMIN, MVP} (NEW)
+- **Main flow:** Capture → Preview approve → Checkout → Payment.
+- **Config keys:** `payment.flow=post`
+- **Acceptance:** Checkout appears immediately after approval.
+- **Tags:** {USER, ADMIN, MVP}
+
+### E6.12 — Tradeshow demo amount ($0.01) — {ADMIN, MVP} (NEW)
+- **Config keys:** `payment.simulation.amount=0.01`
+- **Acceptance:** Provider processes $0.01; success confirmation shown.
+- **Tags:** {ADMIN, MVP}
+
+### E6.13 — Provider selection (Square/Intercard/Stripe) — {ADMIN, M1} (NEW)
+- **Config keys:** `payment.provider`, `payment.credentials{k:v}`
+- **Acceptance:** Validates required fields; warns on incompatibilities.
+- **Tags:** {ADMIN, M1}
+
+---
+
+## Epic 7 — Session Completion
+
+### E7.1 — Branded success screen — {USER, MVP}
+- **Acceptance:** Shows “Thank you” + branding; prints/delivery status.
+- **Tags:** {USER, MVP}
+
+### E7.2 — Auto‑return to Attract — {USER, MVP}
+- **Config keys:** `success.returnTimeoutS`
+- **Acceptance:** Returns after timeout; resets session state.
+- **Tags:** {USER, MVP}
+
+---
+
+## Epic 8 — Admin Configuration & Management
+
+### E8.1 — Configure layouts/templates/products — {ADMIN, MVP}
+- **Acceptance:** Changes reflect in next session without restart.
+- **Tags:** {ADMIN, MVP}
+
+### E8.2 — Reporting basics — {ADMIN, M1}
+- **Metrics:** sessions, AOV, revenue by product, conversion by flow.
+- **Tags:** {ADMIN, M1}
+
+### E8.10 — In‑booth config access (hidden gesture + PIN) — {ADMIN, MVP} (NEW)
+- **Main flow:** 5 taps corner → PIN → Config Home.
+- **Config keys:** `admin.gesture={corner:bottom_right,taps:5,windowS:2}`, `admin.pin`
+- **Acceptance:** Lockout 60 s after 5 failed attempts.
+- **Tags:** {ADMIN, MVP}
+
+### E8.11 — Mode toggles: Coin‑op / Rental / Free Play & Digital‑only — {ADMIN, MVP} (NEW)
+- **Config keys:** `mode.session`, `product.bundle`
+- **Acceptance:** Switching mode updates next session instantly.
+- **Tags:** {ADMIN, MVP}
+
+### E8.12 — Quick price controls — {ADMIN, MVP} (NEW)
+- **Acceptance:** Price changes visible in selection + checkout immediately.
+- **Tags:** {ADMIN, MVP}
+
+### E8.13 — Upload Attract assets on iPad — {ADMIN, MVP} (NEW)
+- **Acceptance:** Files/Photos/AirDrop; invalid type shows reason.
+- **Tags:** {ADMIN, MVP}
+
+### E8.16 — Layout/shot control + multi‑size print — {ADMIN, MVP} (NEW)
+- **Config keys:** `layout.maxShots`, `printer.capabilities.sizes[]`
+- **Acceptance:** Jobs route to correct size profile.
+- **Tags:** {ADMIN, MVP}
+
+---
+
+## Epic 9 — System & Reliability
+
+### E9.1 — Detect printer presence — {ADMIN, MVP}
+- **Config keys:** `status.printer={ok,absent,error}`
+- **Acceptance:** Hide print UI when absent; no user error message.
+- **Tags:** {ADMIN, MVP}
+
+### E9.2 — Error handling & retries — {ADMIN, M1}
+- **Acceptance:** Clear messages; safe retries for transient failures.
+- **Tags:** {ADMIN, M1}
+
+### E9.10 — Hardware status & graceful fallbacks — {ADMIN, MVP} (NEW)
+- **Acceptance:** Camera/reader states surfaced; unsupported options hidden.
+- **Tags:** {ADMIN, MVP}
+
+### E9.11 — Pay‑flow A/B experiment — {ADMIN, M1} (NEW)
+- **Config keys:** `experiment.paymentFlow={A:pre,B:post}`
+- **Acceptance:** Session logs include `flowVariant` for analytics.
+- **Tags:** {ADMIN, M1}
+
+### E9.12 — Offline delivery queue & retry — {ADMIN, M1} (NEW)
+- **Config keys:** `delivery.retry.maxAttempts`, `delivery.retry.backoffMs`
+- **Acceptance:** Queues when offline; auto‑sends on restore.
+- **Tags:** {ADMIN, M1}
+
+---
